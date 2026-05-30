@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Playfair_Display } from "next/font/google";
 import { Providers } from "./providers";
+import { WalletErrorBoundary } from "@/components/WalletErrorBoundary";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -27,7 +28,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={playfair.variable} suppressHydrationWarning>
       <body>
-        <Providers>{children}</Providers>
+        <WalletErrorBoundary>
+          <Providers>{children}</Providers>
+        </WalletErrorBoundary>
       </body>
     </html>
   );
